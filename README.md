@@ -1,43 +1,102 @@
-# S31 PROTOT
+# S31 PROTOT — Digital Audio Player
 
-S31 PROTOT is a 70 × 40 mm four-layer audio-player carrier for the ESP32-S31-WROOM-1. It pairs a socketed Adafruit PCM5122 DAC breakout with an OPA1622 headphone amplifier. This repository documents the hardware prototype and its manufacturing files.
+![Hardware](https://img.shields.io/badge/Hardware-Untested-orange)
+![Firmware](https://img.shields.io/badge/Firmware-Not%20Developed-red)
+![PCB](https://img.shields.io/badge/PCB-4%20Layer-green)
+![KiCad](https://img.shields.io/badge/KiCad-10-blue)
+![Fabrication](https://img.shields.io/badge/Fabrication-Files%20Ready-success)
+![Revision](https://img.shields.io/badge/Revision-2-purple)
 
-![KiCad render of the assembled S31 PROTOT carrier and stacked DAC](images/s31-pcb-render.png)
+A compact, standalone digital audio player designed around the
+ESP32-S31-WROOM-1, featuring an Adafruit PCM5122 DAC and an
+OPA1622 headphone amplifier.
 
-## Hardware
+Designed by **SEACIDE Labs**.
 
-| Feature | Implementation |
+> [!WARNING]
+> **This project has not yet been fabricated or physically tested.**
+> Manufacturing files are available, but hardware functionality
+> remains unverified. No firmware is currently available.
+
+![S31 PROTOT PCB Render](images/s31-pcb-render.png)
+
+## About This Project
+
+I started this project out of my interest in high-quality audio,
+embedded systems, and PCB design. My goal was to create a compact
+digital audio player capable of standalone Wi-Fi audio streaming
+and local music playback.
+
+The entire PCB was designed using KiCad, with particular attention
+to audio circuitry, power distribution, signal integrity, and
+compact component placement.
+
+Unfortunately, the cost of PCB fabrication, components, and SMT
+assembly is currently beyond my budget. Because of this, I haven't
+been able to manufacture or test the board, and firmware development
+has yet to begin.
+
+I decided to share the project with the community instead of
+letting it sit on my computer.
+
+If you're interested in building it, improving the design, or
+developing firmware, I'd love to see what you create.
+
+## Hardware Specifications
+
+| Feature | Specification |
 | --- | --- |
-| Audio | Adafruit PCM5122 #6421 with I²S audio and I²C volume control. The breakout provides line out, and J4 provides amplified headphone out. |
-| USB | J1 is USB-to-UART. J2 connects to the native USB 2.0 High-Speed interface. |
-| Storage | microSD socket connected to the ESP32-S31 SD interface. |
-| Power | Regulated 5 V input at J5, pin 1 positive and pin 2 ground. Use a supply rated for 2 A. |
-| Optional controls | J6 accepts a separate three-button PCB over a four-wire JST SUR harness. |
-| PCB | 70 × 40 mm, nominally 1.6 mm thick, with top-side SMT and the JLC04161H-3313 stackup. |
+| Microcontroller | ESP32-S31-WROOM-1 |
+| DAC | Adafruit PCM5122 #6421 |
+| Headphone amplifier | Texas Instruments OPA1622 |
+| Audio interface | I²S |
+| Volume control | I²C digital volume control |
+| Storage | microSD |
+| USB | Dual USB-C |
+| Programming | USB-to-UART |
+| Native USB | USB 2.0 High-Speed |
+| Headphone output | 3.5 mm amplified output |
+| Line output | 3.5 mm DAC output |
+| Input power | Regulated 5 V / 2 A supply |
+| External controls | Optional three-button module |
+| PCB dimensions | 70 × 40 mm |
+| PCB thickness | 1.6 mm |
+| Copper layers | 4 |
+| Assembly | Single-sided SMT |
+| PCB stackup | JLC04161H-3313 |
+| Design software | KiCad 10 |
 
-## KiCad views
+## PCB Gallery
 
-| 3D assembly | PCB routing | PCB underside |
-| --- | --- | --- |
-| <a href="images/s31-3d-assembly.webp"><img src="images/s31-3d-assembly.webp" width="245" alt="Angled view of the S31 carrier and stacked DAC"></a> | <a href="images/s31-pcb-layout.webp"><img src="images/s31-pcb-layout.webp" width="305" alt="S31 board routing in the KiCad PCB editor"></a> | <a href="images/s31-pcb-bottom.webp"><img src="images/s31-pcb-bottom.webp" width="123" alt="Underside of the S31 PCB showing through-holes and solder mask"></a> |
+### 3D Assembly
 
-## Project files
+![3D Assembly](images/s31-3d-assembly.webp)
 
-- [KiCad project](KiCad/S31%20PROTOT.kicad_pro) with the main schematic, audio sheet, PCB and local libraries. Open the project in KiCad 10.
-- [Gerbers and drills](Manufacturing/S31_PROTOT_4L_RemoteButtons_JLCPCB_Gerbers.zip) ready for the JLCPCB upload form.
-- [BOM](Manufacturing/BOM.csv), [top-side placement file](Manufacturing/CPL_Top.csv), and [assembly drawing](Manufacturing/Top_Assembly.pdf).
-- [Board notes](Manufacturing/BOARD_NOTES.txt) with the stackup, connector wiring, DAC firmware settings and prototype checks.
-- [KiCad verification reports](Manufacturing/Verification) for the J4 and remote-button revision.
+### PCB Layout and Routing
 
-## Board connections
+![PCB Layout](images/s31-pcb-layout.webp)
 
-| Ref | Connection |
-| --- | --- |
-| J4 | Amplified headphone output. The socket opens on the edge opposite the USB-C ports. |
-| J5 | Pin 1 is +5 V and pin 2 is ground. |
-| J6 | Pin 1 is ground. Pins 2–4 connect to GPIO42, GPIO43 and GPIO44 respectively. Enable GPIO pull-ups for normally open switches wired to ground. |
-| U7 | The socketed PCM5122 breakout takes 5 V power. It uses 3.3 V I/O and is strapped for I²C address `0x4C`. |
+### PCB Bottom View
 
-## Prototype status
+<img src="images/s31-pcb-bottom.webp" width="450" alt="PCB underside">
 
-The checked-in revision passed the configured KiCad ERC, DRC and schematic-to-PCB parity checks, with zero unrouted connections. The 90 Ω USB differential target and audio performance still require hardware validation. The render illustrates the assembled layout using component models. Firmware is outside the scope of this hardware repository.
+*All images are digital renders or KiCad screenshots. No physical
+prototype has been manufactured yet.*
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[ESP32-S31] -->|I²S Audio| B[PCM5122 DAC]
+    A -->|I²C Volume Control| B
+    B --> C[OPA1622 Amplifier]
+    C --> D[Headphone Output]
+    B --> E[Line Output]
+    F[microSD Card] --> A
+    G[Wi-Fi Audio] -.-> A
+    H[External Buttons] --> A
+    I[USB-C] --> A
+    J[5V Power Input] --> K[Power Management]
+    K --> A
+    K --> B
+    K --> C

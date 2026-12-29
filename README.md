@@ -120,3 +120,11 @@ Hardware reviews, firmware contributions and prototype test results are welcome.
 Please review the schematic, layout and component choices before ordering parts or boards. The first build may need corrections.
 
 Designed by [Seacide](https://github.com/Seacide) · **SEACIDE Labs**
+
+## License
+
+Copyright (c) 2026 SEACIDE Labs.
+
+The original hardware design is licensed under the CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0). See [LICENSE](LICENSE) for details.
+
+Third-party components, libraries and 3D models remain subject to their respective licenses.

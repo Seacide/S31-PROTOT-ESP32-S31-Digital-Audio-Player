@@ -1,102 +1,122 @@
 # S31 PROTOT — Digital Audio Player
 
 ![Hardware](https://img.shields.io/badge/Hardware-Untested-orange)
-![Firmware](https://img.shields.io/badge/Firmware-Not%20Developed-red)
-![PCB](https://img.shields.io/badge/PCB-4%20Layer-green)
+![Firmware](https://img.shields.io/badge/Firmware-Not%20started-red)
+![PCB](https://img.shields.io/badge/PCB-4%20layers-green)
 ![KiCad](https://img.shields.io/badge/KiCad-10-blue)
-![Fabrication](https://img.shields.io/badge/Fabrication-Files%20Ready-success)
+![Fabrication](https://img.shields.io/badge/Fabrication-Files%20prepared-success)
 ![Revision](https://img.shields.io/badge/Revision-2-purple)
 
-A compact, standalone digital audio player designed around the
-ESP32-S31-WROOM-1, featuring an Adafruit PCM5122 DAC and an
-OPA1622 headphone amplifier.
-
-Designed by **SEACIDE Labs**.
+I designed S31 PROTOT to play music from a microSD card or over Wi-Fi without a computer. The 70 × 40 mm carrier pairs an ESP32-S31-WROOM-1 with a socketed Adafruit PCM5122 DAC and an OPA1622 headphone amplifier.
 
 > [!WARNING]
-> **This project has not yet been fabricated or physically tested.**
-> Manufacturing files are available, but hardware functionality
-> remains unverified. No firmware is currently available.
+> **I haven’t fabricated or tested this board yet. Firmware development hasn’t started.**
+> The manufacturing files are available for review. The playback features below are plans for the prototype.
 
-![S31 PROTOT PCB Render](images/s31-pcb-render.png)
+![KiCad render of the S31 PROTOT carrier with the DAC mounted above it](images/s31-pcb-render.png)
 
-## About This Project
+## Why I’m sharing this project
 
-I started this project out of my interest in high-quality audio,
-embedded systems, and PCB design. My goal was to create a compact
-digital audio player capable of standalone Wi-Fi audio streaming
-and local music playback.
+I wanted to learn how to fit a Wi-Fi audio player, a DAC and a headphone amplifier onto a small board. One design choice was to give the player two separate outputs. The Adafruit breakout provides line out, and the amplifier on the main board drives the headphone jack.
 
-The entire PCB was designed using KiCad, with particular attention
-to audio circuitry, power distribution, signal integrity, and
-compact component placement.
+Fabrication, parts and assembly are beyond my budget right now. I’m sharing the KiCad files so others can review the design, experiment with it or help develop the firmware. If you build a board, I’d love to see a photo and hear what worked and what you had to change.
 
-Unfortunately, the cost of PCB fabrication, components, and SMT
-assembly is currently beyond my budget. Because of this, I haven't
-been able to manufacture or test the board, and firmware development
-has yet to begin.
+## Hardware specifications
 
-I decided to share the project with the community instead of
-letting it sit on my computer.
-
-If you're interested in building it, improving the design, or
-developing firmware, I'd love to see what you create.
-
-## Hardware Specifications
-
-| Feature | Specification |
+| Feature | Design |
 | --- | --- |
 | Microcontroller | ESP32-S31-WROOM-1 |
-| DAC | Adafruit PCM5122 #6421 |
+| DAC | Socketed Adafruit PCM5122 breakout #6421 |
 | Headphone amplifier | Texas Instruments OPA1622 |
-| Audio interface | I²S |
-| Volume control | I²C digital volume control |
-| Storage | microSD |
-| USB | Dual USB-C |
-| Programming | USB-to-UART |
-| Native USB | USB 2.0 High-Speed |
-| Headphone output | 3.5 mm amplified output |
-| Line output | 3.5 mm DAC output |
-| Input power | Regulated 5 V / 2 A supply |
-| External controls | Optional three-button module |
-| PCB dimensions | 70 × 40 mm |
-| PCB thickness | 1.6 mm |
-| Copper layers | 4 |
-| Assembly | Single-sided SMT |
-| PCB stackup | JLC04161H-3313 |
+| Audio and control | I²S audio and I²C digital volume control |
+| Storage | microSD socket |
+| USB-C | J1 USB-to-UART and J2 native USB 2.0 High-Speed |
+| Audio outputs | 3.5 mm line out on the DAC and 3.5 mm headphone out at J4 |
+| Power | Regulated 5 V supply rated for 2 A |
+| Optional controls | External three-button module on a four-wire JST SUR harness |
+| PCB | 70 × 40 mm, 1.6 mm nominal thickness, top-side SMT |
+| Stackup | JLC04161H-3313, signal and power on the outer layers, two inner ground planes |
 | Design software | KiCad 10 |
 
-## PCB Gallery
+## PCB gallery
 
-### 3D Assembly
+These images show the design in KiCad. Click a view to inspect it at full size.
 
-![3D Assembly](images/s31-3d-assembly.webp)
+| 3D assembly | PCB routing | Underside |
+| --- | --- | --- |
+| [![Angled view of the stacked DAC](images/s31-3d-assembly.webp)](images/s31-3d-assembly.webp) | [![Routing in KiCad](images/s31-pcb-layout.webp)](images/s31-pcb-layout.webp) | [![Bottom copper and through-holes](images/s31-pcb-bottom.webp)](images/s31-pcb-bottom.webp) |
 
-### PCB Layout and Routing
+## System architecture
 
-![PCB Layout](images/s31-pcb-layout.webp)
-
-### PCB Bottom View
-
-<img src="images/s31-pcb-bottom.webp" width="450" alt="PCB underside">
-
-*All images are digital renders or KiCad screenshots. No physical
-prototype has been manufactured yet.*
-
-## System Architecture
+The dashed arrow shows the planned Wi-Fi streaming feature.
 
 ```mermaid
 flowchart TD
-    A[ESP32-S31] -->|I²S Audio| B[PCM5122 DAC]
-    A -->|I²C Volume Control| B
-    B --> C[OPA1622 Amplifier]
-    C --> D[Headphone Output]
-    B --> E[Line Output]
-    F[microSD Card] --> A
-    G[Wi-Fi Audio] -.-> A
-    H[External Buttons] --> A
-    I[USB-C] --> A
-    J[5V Power Input] --> K[Power Management]
-    K --> A
-    K --> B
-    K --> C
+    SD[microSD card] --> MCU[ESP32-S31]
+    WiFi[Wi-Fi audio] -.-> MCU
+    Keys[External buttons] --> MCU
+    USB[USB-C ports] <--> MCU
+    MCU -->|I²S audio| DAC[PCM5122 DAC]
+    MCU -->|I²C volume control| DAC
+    DAC --> Line[Line output]
+    DAC --> Amp[OPA1622 amplifier]
+    Amp --> HP[Headphone output]
+    Power[5 V input] --> Rails[Power management]
+    Rails --> MCU
+    Rails --> DAC
+    Rails --> Amp
+```
+
+## Project files
+
+| File | Contents |
+| --- | --- |
+| [KiCad 10 project](KiCad/S31%20PROTOT.kicad_pro) | Open this file to start editing |
+| [Design sources](KiCad/) | Schematics, board layout, local libraries and 3D models |
+| [Gerbers and drills](Manufacturing/S31_PROTOT_4L_RemoteButtons_JLCPCB_Gerbers.zip) | Four-layer PCB fabrication archive |
+| [BOM](Manufacturing/BOM.csv) | Bill of materials |
+| [CPL](Manufacturing/CPL_Top.csv) | Top-side component placement |
+| [Assembly drawing](Manufacturing/Top_Assembly.pdf) | Component locations |
+| [Board notes](Manufacturing/BOARD_NOTES.txt) | Stackup, wiring, DAC settings and prototype checks |
+| [Verification reports](Manufacturing/Verification/) | KiCad checks and USB routing measurements |
+
+## Board connections
+
+| Reference | Connection |
+| --- | --- |
+| J4 | Amplified headphone output on the edge opposite the USB-C ports |
+| J5 | Pin 1 is +5 V and pin 2 is ground |
+| J6 | Pin 1 is ground. Pins 2, 3 and 4 connect to GPIO42, GPIO43 and GPIO44 respectively |
+| U7 | PCM5122 breakout with 5 V power, 3.3 V I/O and I²C address `0x4C` |
+
+For J6, the intended wiring uses normally open switches connected to ground and GPIO pull-ups enabled in firmware. Volume up, play/pause and volume down are suggested assignments.
+
+## Prototype checks and next steps
+
+The checked-in revision passed the configured KiCad electrical and design rule checks, with no schematic-to-PCB mismatches or unrouted connections. The 90 Ω USB differential impedance target and audio performance still need physical validation.
+
+- [x] Complete schematics and four-layer routing
+- [x] Generate fabrication and assembly files
+- [ ] Fabricate and assemble the first prototype
+- [ ] Check connector fit, power rails and operating temperatures
+- [ ] Verify USB, Wi-Fi and microSD operation
+- [ ] Measure headphone output, noise and distortion
+
+## Firmware roadmap
+
+I plan to start with a simple audio playback test before adding streaming and user controls.
+
+- [ ] Set up ESP-IDF and initialize the PCM5122 over I²C
+- [ ] Play a test tone over I²S and verify both audio channels
+- [ ] Implement digital volume control and button handling
+- [ ] Play WAV, FLAC and MP3 files from microSD
+- [ ] Add Wi-Fi streaming and internet radio
+- [ ] Explore browser controls and wireless firmware updates
+
+## Contributing
+
+Hardware reviews, firmware contributions and prototype test results are welcome. If you find a problem, please open a GitHub issue with the board revision, the relevant component or connection, and what you observed.
+
+Please review the schematic, layout and component choices before ordering parts or boards. The first build may need corrections.
+
+Designed by [Seacide](https://github.com/Seacide) · **SEACIDE Labs**

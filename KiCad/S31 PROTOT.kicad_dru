@@ -1,0 +1,5 @@
+(version 1)
+(rule "USB HS controlled trace width" (condition "A.Type == 'Track' && (A.NetName == 'Net-(J2-D+-PadA6)' || A.NetName == 'Net-(J2-D--PadA7)' || A.NetName == 'Net-(R9-Pad1)' || A.NetName == 'Net-(R8-Pad1)' || A.NetName == '/DP' || A.NetName == '/DM')") (constraint track_width (min 0.1321mm) (opt 0.1321mm) (max 0.1321mm)))
+(rule "HS USB pair clearance: Net-(J2-D+-PadA6)" (condition "(A.NetName == 'Net-(J2-D+-PadA6)' && B.NetName == 'Net-(J2-D--PadA7)') || (A.NetName == 'Net-(J2-D--PadA7)' && B.NetName == 'Net-(J2-D+-PadA6)')") (constraint clearance (min 0.13mm)))
+(rule "HS USB pair clearance: Net-(R9-Pad1)" (condition "(A.NetName == 'Net-(R9-Pad1)' && B.NetName == 'Net-(R8-Pad1)') || (A.NetName == 'Net-(R8-Pad1)' && B.NetName == 'Net-(R9-Pad1)')") (constraint clearance (min 0.13mm)))
+(rule "HS USB pair clearance: /DP" (condition "(A.NetName == '/DP' && B.NetName == '/DM') || (A.NetName == '/DM' && B.NetName == '/DP')") (constraint clearance (min 0.13mm)))

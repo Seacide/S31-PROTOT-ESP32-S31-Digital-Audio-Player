@@ -1,0 +1,3 @@
+# Preserve vendor STEP models and assembly CSV line endings.
+*.step -text -diff
+*.csv -text whitespace=cr-at-eol

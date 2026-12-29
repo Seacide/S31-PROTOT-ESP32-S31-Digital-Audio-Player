@@ -1,0 +1,11 @@
+# KiCad local settings, locks, and backup directories
+*.kicad_prl
+~*.lck
+*.lck
+*.bak
+*-backups/
+fp-info-cache
+
+# Desktop metadata
+.DS_Store
+Thumbs.db

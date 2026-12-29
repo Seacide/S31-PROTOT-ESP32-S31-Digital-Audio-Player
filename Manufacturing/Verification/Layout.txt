@@ -1,0 +1,26 @@
+Checked this revision against the previous four-layer J4 release. All 101 existing
+footprints retain their positions and orientations. Added J6 on F.Cu and
+three new 0.15 mm GPIO routes, each with two standard tented through vias.
+Every pre-existing track and via passed exact geometry comparison.
+J6 pin 1 and the shell tabs use GND. Pins 2–4 connect to GPIO42–44.
+J4 still opens north, 0.30 mm inside Edge.Cuts.
+All copper traces on the outer layers. No blind, buried, laser, filled, or capped vias.
+Verified a contiguous GND region on both inner copper layers.
+Four standard tented thermal vias and 55.26% stencil area on U9.
+Preserved 0.1321 mm USB HS geometry and balanced via counts with ground stitching within 1.75 mm.
++5V wide trunk joins [(96.9, 89.54)] [(102.69, 80.46)]
++5V wide trunk joins [(96.9, 89.54)] [(112.68, 81.96)]
++3V3 wide trunk joins [(62.41, 81.54)] [(104.34, 75.195)]
+Tent drill intersects front artwork: 0
+Vias 221 min drill/pad 0.3 0.5
+HS return stitching:
+/DP (76.45, 81.107) 1.424 (76.49, 82.53)
+/DP (79.76, 83.52) 1.04 (79.0, 84.23)
+/DM (76.45, 81.829) 0.702 (76.49, 82.53)
+/DM (79.76, 84.24) 0.76 (79.0, 84.23)
+Net-(J2-D--PadA7) (71.25, 89.12) 0.944 (70.53, 89.73)
+Net-(J2-D--PadA7) (72.25, 89.12) 0.81 (73.05, 89.25)
+Net-(J2-D+-PadA6) (72.75, 88.67) 0.653 (73.05, 89.25)
+Net-(J2-D+-PadA6) (71.75, 88.67) 1.424 (73.05, 89.25)
+In1.Cu plane outline count 1 HS samples away from plane and via antipads 0 []
+In2.Cu plane outline count 1 HS samples away from plane and via antipads 0 []

@@ -1,0 +1,161 @@
+S31 PROTOT | Four-layer prototype | J4 + remote buttons revision | 29 December 2026
+KiCad 10.0.8 | 70.000 × 40.000 mm finished outline | 1.6 mm nominal | Top SMT
+
+PCB order
+
+Choose the JLCPCB rigid 4-layer, 1.6 mm service with JLC04161H-3313,
+lead-free HASL, 1 oz outer copper, 0.5 oz inner copper and standard tenting.
+Use the Edge.Cuts centerline for the profile. KiCad's Gerber job includes the
+0.05 mm outline stroke in its graphic bounding box.
+
+   Layer         Material                     Thickness (mm)   Function
+   L1 F.Cu       Copper, 1 oz                 0.0350           Top SMT, signals, power
+      L1–L2      3313 prepreg, Dk 4.1         0.0994
+   L2 In1.Cu     Copper, 0.5 oz               0.0152           Solid GND reference
+      L2–L3      FR-4 core                    1.2650
+   L3 In2.Cu     Copper, 0.5 oz               0.0152           Solid GND reference
+      L3–L4      3313 prepreg, Dk 4.1         0.0994
+   L4 B.Cu       Copper, 1 oz                 0.0350           Signals and power
+
+Laminate plus copper totals 1.5642 mm nominal. KiCad records 0.010 mm
+nominal solder mask on the two outer layers. Final thickness and impedance
+are governed by the fabricator's production buildup and tolerances.
+
+DFM rules use 0.13 mm minimum trace and clearance, 0.30 mm minimum
+copper-to-edge, 0.30 mm minimum via drill and 0.50 mm minimum via land.
+All ordinary and thermal vias are mechanically drilled through vias.
+Use tenting on both sides. The board is designed without epoxy fill,
+copper capping, blind vias or microvias. Verify the quote separately for
+the stackup, lead-free HASL and controlled-impedance options.
+
+USB 2.0 High-Speed at J2
+
+The controlled runs use the requested 0.1321 mm width and 0.1400 mm nominal
+gap. Target 90 Ω differential on both outer layers with solder mask.
+In1.Cu and In2.Cu are contiguous GND fills, with local antipads around
+non-GND holes. Pads, via transitions and short skew tuning sections
+depart from nominal spacing. Ask the fabricator to confirm the 90 Ω
+geometry for the selected production stackup.
+
+  PCB copper centerline        D+ mm    D− mm  Skew mm
+  J2 A6/A7 to U3            13.120   13.105    0.015
+  J2 B6/B7 to U3            14.120   14.105    0.015
+  U3 to series links         4.449    4.673    0.224
+  Series links to U1        14.938   14.936    0.002
+  U3 to U1 total            19.387   19.610    0.223
+
+The connector A path reaches U3 on F.Cu. Each connector B branch uses
+a 1.0 mm bottom-layer link and two through vias, with adjacent GND stitching.
+Both signals in the U1 escape have equal via counts and a coupled B.Cu
+crossing (5.289/5.289 mm). Lengths exclude package interiors
+and vertical via barrels. Equal layer transitions balance the barrel
+length contributions.
+
+Power and thermal
+
++5 V and +3.3 V distribution uses 0.80–0.90 mm outer-layer trunks,
+local copper pours and parallel vias at the input and load banks.
+Narrower branches serve dense pad escapes and low-current loads.
+The switching stages and headphone output use their original component
+placements. Measure rail ripple and switching noise on the first build.
+
+U9 pad 25 is a 2.45 × 2.45 mm copper land with four Ø0.30 mm / Ø0.55 mm
+tented thermal vias at the land corners. The top mask artwork covers
+the drilled corners. Three stencil windows expose 55.26% of the full
+thermal-land area and leave the drill holes free of paste.
+
+Assembly
+
+Use BOM.csv and CPL_Top.csv for 98 top-side placements. The PCB, stencil,
+Excellon files and CPL use the same bottom-left datum with X right and Y up.
+Top_Assembly.pdf shows the assembly, top legend, J4 plug entry and J6 pinout.
+The three global fiducials use 1.0 mm copper and 2.0 mm soldermask apertures.
+
+Hand-assemble U7 after SMT. Use Adafruit PCM5122 #6421, two matching
+1×10 sockets at 2.54 mm pitch and 17.78 mm row spacing, and four spacers.
+The board model uses 11.05 mm PCB spacing. The four Ø2.70 mm breakout
+mounting holes and both rows of 1.00 mm plated holes retain their original
+positions. The ESP32 antenna overhang is intentional. Install J4 at 0 degrees
+with its opening facing the north PCB edge, opposite the USB-C edge.
+The jack center is 55.3000 mm X, 31.2000 mm Y from the CPL datum.
+The socket face is inset 0.30 mm from the board outline. J4 is the
+amplified headphone output. The Adafruit jack is line output.
+
+BOM.csv lists J6 under JLCPCB part C5306162. Verify the other part
+assignments, passive ratings and placement rotations in the assembler preview.
+
+Connections
+
+Connect regulated 5 V to J5 pin 1 and GND to pin 2. Use a 5 V supply
+rated for 2 A. U7 pin 1 still takes 5 V. Its logic uses 3.3 V.
+
+  U7 pin 3  WSEL   ESP32-S31 GPIO6
+  U7 pin 4  DIN    ESP32-S31 GPIO4
+  U7 pin 5  BCK    ESP32-S31 GPIO5
+  U7 pin 8  LOUT   OPA1622 left input
+  U7 pin 9  AGND   carrier ground
+  U7 pin 10 ROUT   OPA1622 right input
+  U7 pin 14 MOD1   carrier GND
+  U7 pin 15 MOD2   carrier +3V3
+  U7 pin 16 SDA    ESP32-S31 GPIO39 (U1 pad 24)
+  U7 pin 17 SCL    ESP32-S31 GPIO38 (U1 pad 23)
+
+The carrier straps the module for I²C. The breakout has 3.3 V bus pull-ups
+and address strapping for 0x4C. Leave the A1 and A2 breakout pads open.
+J4 is the amplified headphone jack.
+
+Remote button module
+
+J6 is a keyed top-entry JST SUR BM04B-SURS-TF, 0.80 mm pitch.
+The connector is on the right edge with pin 1 toward the HP OUT edge.
+Use an 04SUR-32S plug. A JST A04SUR04SUR32W102B harness is one option.
+Cut off one end as needed and solder the four leads to the Robu board.
+The 28 × 15.2 mm module is mounted in the enclosure after PCB assembly.
+The module and the cable are supplied separately.
+
+  J6 pin 1  GND    Common contact
+  J6 pin 2  BTN_1  ESP32-S31 GPIO42 (U1 pad 28)
+  J6 pin 3  BTN_2  ESP32-S31 GPIO43 (U1 pad 29)
+  J6 pin 4  BTN_3  ESP32-S31 GPIO44 (U1 pad 30)
+
+Continuity-test the unpowered Robu module. Confirm that each switch
+closes one of the three signal pads to a single shared common. Check
+pin order at both ends of the harness and measure the module mounting
+centers before drilling the enclosure. J6 has ground and three signal
+lines. An external voltage supply is unnecessary. Enable the internal
+pull-ups on GPIO42–44 and debounce active-low inputs in firmware.
+
+Firmware integration
+
+Set up 100 kHz I²C with the 7-bit address 0x4C. Keep 3-wire I²S for
+audio playback. Configure the PCM5122 for the I²S word length in use,
+with the PLL referenced to BCK and the DAC clock sourced from the PLL.
+Keep GPIO19 (HP_EN) low until the DAC responds, the I²S clocks are stable,
+and the desired startup attenuation has been written. If the DAC fails
+to respond, keep HP_EN low. I²C control does not require scaling the PCM
+stream for routine volume changes.
+
+Select register page 0 by writing 0x00 to register 0x00. The left volume
+register is 0x3D and the right is 0x3E. They use 0.5 dB steps. For
+attenuation of N half-decibel steps below 0 dB, use 0x30 + N.
+For example, 0x44 is −10 dB, 0x58 is −20 dB, and 0xFF is mute.
+Register 0x3C = 0x01 makes the right volume follow the left, so volume
+changes then only need a write to 0x3D. Cap the highest UI setting at
+0 dB or lower according to the headphone gain used. DAC volume affects
+both the module's line-out and the signal feeding the headphone amp.
+
+Adafruit wiring and I²S initialization
+https://learn.adafruit.com/adafruit-pcm5122-i2s-dac/arduino-i2c
+Texas Instruments PCM5122 register definitions
+https://www.ti.com/lit/ds/symlink/pcm5122.pdf
+
+Verification
+
+KiCad 10.0.8 reports zero ERC violations, zero DRC violations,
+zero unrouted connections, and zero schematic-to-PCB mismatches.
+USB and power checks on an assembled prototype remain pending.
+
+Fabricator references
+https://jlcpcb.com/impedance
+https://jlcpcb.com/pcb-impedance-calculator
+https://jlcpcb.com/help/article/pcb-via-covering
